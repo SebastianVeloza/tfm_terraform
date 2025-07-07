@@ -22,7 +22,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        backendServiceArm: 'Evaluación gratuita(1)(ef1876bf-3ef4-471f-8a5b-93961f40bf46)'
+        backendServiceArm: '$Back'
         backendAzureRmResourceGroupName: 'RG-TFM'
         backendAzureRmStorageAccountName: 'sttfm'
         backendAzureRmContainerName: 'cnterraformtfm'
@@ -32,7 +32,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'apply'
-        environmentServiceNameAzureRM: 'Evaluación gratuita(1)(ef1876bf-3ef4-471f-8a5b-93961f40bf46)'
+        environmentServiceNameAzureRM: '$Back'
         args: '-auto-approve'
 
 - stage: Destroy
@@ -50,5 +50,5 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'destroy'
-        environmentServiceNameAzureRM: 'Evaluación gratuita(1)(ef1876bf-3ef4-471f-8a5b-93961f40bf46)'
+        environmentServiceNameAzureRM: '$Back'
         args: '-auto-approve'
