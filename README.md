@@ -19,7 +19,7 @@ Este proyecto utiliza **Terraform** para gestionar y desplegar infraestructura e
 
 1. Clona el repositorio:
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/SebastianVeloza/tfm_terraform.git
    cd tfm_terraform
    ```
 2. Inicializa Terraform:
