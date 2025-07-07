@@ -1,0 +1,13 @@
+{
+    "method": "POST",
+    "url": "http://<your-service-ip-or-ingress>/api/v1/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <your-token-if-needed>"
+    },
+    "body": {
+      "username": "usuario123",
+      "password": "contrasena123"
+    }
+  }
+  

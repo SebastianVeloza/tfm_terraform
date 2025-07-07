@@ -1,0 +1,54 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  destroyResources: 'false'  # Cambia a 'true' al querer destruir recursos
+
+stages:
+- stage: Plan
+  displayName: 'Terraform Plan'
+  jobs:
+  - job: TerraformPlan
+    displayName: 'Terraform Plan'
+    steps:
+    - task: TerraformInstaller@0
+      inputs:
+        terraformVersion: 'latest'
+        
+    - task: TerraformTaskV4@4
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        backendServiceArm: 'Evaluación gratuita(1)(ef1876bf-3ef4-471f-8a5b-93961f40bf46)'
+        backendAzureRmResourceGroupName: 'RG-TFM'
+        backendAzureRmStorageAccountName: 'sttfm'
+        backendAzureRmContainerName: 'cnterraformtfm'
+        backendAzureRmKey: 'terraform.state'
+
+    - task: TerraformTaskV4@4
+      inputs:
+        provider: 'azurerm'
+        command: 'apply'
+        environmentServiceNameAzureRM: 'Evaluación gratuita(1)(ef1876bf-3ef4-471f-8a5b-93961f40bf46)'
+        args: '-auto-approve'
+
+- stage: Destroy
+  displayName: 'Terraform Destroy'
+  condition: and(succeeded(), eq(variables['destroyResources'], 'true'))
+  jobs:
+  - job: TerraformDestroy
+    displayName: 'Terraform Destroy'
+    steps:
+    - task: TerraformInstaller@0
+      inputs:
+        terraformVersion: 'latest'
+        
+    - task: TerraformTaskV4@4
+      inputs:
+        provider: 'azurerm'
+        command: 'destroy'
+        environmentServiceNameAzureRM: 'Evaluación gratuita(1)(ef1876bf-3ef4-471f-8a5b-93961f40bf46)'
+        args: '-auto-approve'

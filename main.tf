@@ -225,34 +225,34 @@ module "appgw" {
 
 }
 
-# module "apim" {
-#   source = "./modules/api-management-internal"
+module "apim" {
+  source = "./modules/api-management-internal"
 
 
-#   location                      = var.location
-#   resource_group_name           = azurerm_resource_group.rg.name
+  location                      = var.location
+  resource_group_name           = azurerm_resource_group.rg.name
 
-#   apim_name                     = "apim-tfm"
-#   publisher_name                = "TFM"
-#   publisher_email               = "cbarretopulido@hotmail.com"
-#   sku_name                      = "Developer_1"
-#   domain_name_label             = "apim-tfm"
+  apim_name                     = "apim-tfm"
+  publisher_name                = "TFM"
+  publisher_email               = "cbarretopulido@hotmail.com"
+  sku_name                      = "Developer_1"
+  domain_name_label             = "apim-tfm"
 
 
-#   virtual_network_type          = "Internal"
-#   public_network_access_enabled = true
-#   apim_subnet_id = module.network.apim_subnet_id
+  virtual_network_type          = "Internal"
+  public_network_access_enabled = true
+  apim_subnet_id = module.network.apim_subnet_id
 
-# depends_on = [ module.network ]
+depends_on = [ module.network ]
 
-#   tags = {
-#     "Despliegue" = "IaC" 
-#     "catalogy"     = "Networking"
-#     "resourcetype"  = "API Management"
-#     "created"       = 23232232
-#     "resourceItem"  = "api-management"
+  tags = {
+    "Despliegue" = "IaC" 
+    "catalogy"     = "Networking"
+    "resourcetype"  = "API Management"
+    "created"       = 23232232
+    "resourceItem"  = "api-management"
     
-#   }
+  }
 
   
-# }
+}
